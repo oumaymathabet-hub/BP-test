@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Reusable Pricing Card</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.pricing-card {
+  width: 300px;
+  margin: 40px auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 16px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.pricing-card .title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.pricing-card .price {
+  font-size: 18px;
+  color: green;
+  margin: 10px 0;
+}
+
+.pricing-card .features {
+  list-style: none;
+  padding-left: 0;
+}
+
+.pricing-card .features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.pricing-card .btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pricing-card .btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+function Card(title, price, features) {
+  return `
+    <div class="pricing-card">
+      <h2 class="title">${title}</h2>
+      <p class="price">${price}</p>
+      <ul class="features">
+        ${features.map(f => `<li>${f}</li>`).join("")}
+      </ul>
+      <button class="btn">Start Trial</button>
+    </div>
+  `;
+}
+
+document.getElementById("app").innerHTML = Card(
+  "Basic Plan",
+  "$9.99 / month",
+  ["1 GB Storage", "Basic Support", "All Core Features"]
+);
+</script>
+
+</body>
+</html>
